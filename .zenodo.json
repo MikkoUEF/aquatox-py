@@ -1,0 +1,35 @@
+{
+  "title": "aquatox-py: a Python re-implementation of US EPA AQUATOX Release 3.2",
+  "version": "1.6.1.post1",
+  "upload_type": "software",
+  "publication_date": "2026-12-14",
+  "description": "<p>aquatox-py runs Windows AQUATOX 3.2 study files in Python, unattended and repeatedly, for load scenarios, sensitivity screening and calibration. In its default (Aquatox) mode it reproduces Windows AQUATOX 3.2; Corrected mode conserves nitrogen and phosphorus. It is a re-implementation, in large part a translation, of the AQUATOX 3.2 Delphi source (Common Public License 1.0), and is not developed or endorsed by the US EPA or the AQUATOX authors.</p>",
+  "creators": [
+    {
+      "name": "Kolehmainen, Mikko",
+      "affiliation": "University of Eastern Finland",
+      "orcid": "0000-0002-9532-2285"
+    },
+    {
+      "name": "Savolainen, Akseli",
+      "affiliation": "Tampere University"
+    }
+  ],
+  "license": "CPL-1.0",
+  "keywords": [
+    "AQUATOX",
+    "lake model",
+    "aquatic ecosystem model",
+    "water quality",
+    "calibration",
+    "Python"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://www.epa.gov/hydrowq/aquatox",
+      "relation": "isDerivedFrom",
+      "resource_type": "software"
+    }
+  ],
+  "notes": "Please also cite AQUATOX: Park, R.A. and Clough, J.S. (2018). AQUATOX (Release 3.2) Modeling Environmental Fate and Ecological Effects in Aquatic Ecosystems. Volume 2: Technical Documentation. US EPA, Office of Water. The port began in: Savolainen, A. (2026). AI based software re-engineering case AQUATOX. MSc thesis, Tampere University."
+}

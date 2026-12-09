@@ -1,0 +1,57 @@
+aquatox-py
+==========
+
+aquatox-py is a re-implementation in Python, and in large part a translation, of US EPA AQUATOX
+Release 3.2. The AQUATOX source code carries this notice, kept here unchanged:
+
+    AQUATOX, Copyright (c) 2005-2018, Eco Modeling and Warren Pinnacle Consulting, Inc.
+    All rights reserved.
+
+and is distributed under the Common Public License 1.0 (licenses/AQUATOX_License.txt, the licence
+file of the AQUATOX 3.2 source distribution).
+
+New and modified code in aquatox-py:
+
+    Copyright (c) 2026 University of Eastern Finland and contributors
+
+also distributed under the Common Public License 1.0 (LICENSE).
+
+Source files translated from the AQUATOX Delphi source name the Delphi file(s) they follow in their
+header and carry the AQUATOX copyright line.
+
+aquatox-py is not developed, reviewed or endorsed by the US EPA, by Eco Modeling, by Warren Pinnacle
+Consulting, Inc., or by the original authors of AQUATOX. Results computed with aquatox-py are not
+results of AQUATOX.
+
+AQUATOX documentation
+---------------------
+Park, R.A. and Clough, J.S. (2018). AQUATOX (Release 3.2) Modeling Environmental Fate and Ecological
+Effects in Aquatic Ecosystems. Volume 2: Technical Documentation. US EPA, Office of Water.
+
+Clough, J.S. (2018). AQUATOX (Release 3.2) Modeling Environmental Fate and Ecological Effects in
+Aquatic Ecosystems. Volume 1: User's Manual. US EPA, Office of Water.
+
+AQUATOX: https://www.epa.gov/hydrowq/aquatox
+
+Origin
+------
+The Python port began in Akseli Savolainen's MSc thesis and has since been developed further at the
+University of Eastern Finland:
+
+Savolainen, A. (2026). AI based software re-engineering case AQUATOX. MSc thesis, Tampere University.
+
+AUTHORS.md says who did what.
+
+Development of aquatox-py has been assisted by AI coding tools (Anthropic's Claude). All changes are
+checked by tests, including comparisons with output of Windows AQUATOX 3.2.
+
+Example studies
+---------------
+The example study files (Lake George NY, Lake Jesup FL, Lake Ontario PCBs, Onondaga Lake NY Sed
+Diagenesis, Skensved Denmark TCE) and the species library AQ_Species_Models.cn come from the AQUATOX 3.2
+distribution and are distributed under the same Common Public License 1.0.
+
+Third-party packages
+--------------------
+The optional extras use NumPy, pandas (BSD-3-Clause), SALib (MIT), pymoo (Apache-2.0), cobyqa
+(BSD-3-Clause), openpyxl (MIT) and, on Python 3.10, tomli (MIT). None is distributed with aquatox-py.

@@ -1,0 +1,77 @@
+# Example: Morris screening of a linked study (several segments in one file).
+# Generic names: replace the study, the observations and the segment-site table with your own.
+# Every value below is an example; choose the bounds from what is known of your lake and say why (note).
+lake = "mylake_linked"
+label = "morris-1"
+study = "my_linked_study.txt"
+mode = "corrected"
+observations = "my_hertta_observations.csv"      # HERTTA format; Site names as in the table below
+step = "file"
+time_limit_hours = 12
+
+[model]
+layer1_solver = "exponential"
+spinup_years = 2                 # each run first runs its window's forcing 2 years (initial state off equilibrium)
+
+[segments]
+sites = "segment_sites.csv"      # columns segment,site
+pooling = "normalised"           # per target: n-weighted mean of the segments' normalised errors
+
+[fit]
+start = "2020-10-15"
+end = "2021-10-14"
+[validation]
+start = "2021-10-15"
+end = "2022-10-15"
+
+[targets]
+names = ["TP", "TN", "O2", "Chl-a"]
+
+[constraints]
+created_p_max = 0.01
+
+# Organisms are lake-wide (one value in every segment).
+[[parameter]]
+name = "pmax_greens"
+keys = ["group:phytoplankton.greens:p_max"]
+lower = 0.5
+upper = 1.2
+
+[[parameter]]
+name = "kp_phyto"
+keys = ["group:phytoplankton.*:kp"]
+lower = 0.1
+upper = 2.0
+note = "phosphate half-saturation; example bounds"
+
+[[parameter]]
+name = "cmax_zoo"
+keys = ["group:plankton_invert.susp_feeder:c_max"]
+lower = 0.5
+upper = 2.0
+
+# A site, remineralisation or diagenesis key without a segment moves every segment's own value
+# (a multiplier); name the segment to move one: "site:6-1/k_sed", "remin:6-1:decay_max_refr".
+[[parameter]]
+name = "decay_refr"
+keys = ["remin:site:decay_max_refr"]
+lower = 0.2
+upper = 1.0
+
+[[parameter]]
+name = "ecoeff_dom"
+keys = ["site:ecoeff_dom"]
+lower = 0.5
+upper = 1.5
+
+[[parameter]]
+name = "burial_w2"
+keys = ["diagenesis:w2"]
+lower = 0.5
+upper = 2.0
+
+[algorithm]
+name = "morris"
+r = 20
+evaluations = 141                # 1 + r x (parameters + 1)
+seed = 1

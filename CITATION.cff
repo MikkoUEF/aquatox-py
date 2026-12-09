@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+message: "If you use aquatox-py, please cite it as below, and cite AQUATOX (see the references)."
+title: "aquatox-py: a Python re-implementation of US EPA AQUATOX Release 3.2"
+type: software
+authors:
+  - family-names: Kolehmainen
+    given-names: Mikko
+    affiliation: "University of Eastern Finland"
+    orcid: "https://orcid.org/0000-0002-9532-2285"
+  - family-names: Savolainen
+    given-names: Akseli
+    affiliation: "Tampere University"
+version: "1.6.1.post1"
+date-released: "2026-12-14"
+license: CPL-1.0
+repository-code: "https://github.com/MikkoUEF/aquatox-py"
+abstract: >-
+  aquatox-py runs Windows AQUATOX 3.2 study files in Python, unattended and repeatedly, for load
+  scenarios, sensitivity screening and calibration. It reproduces Windows AQUATOX 3.2 in its default
+  mode and offers a Corrected mode that conserves nitrogen and phosphorus.
+keywords:
+  - AQUATOX
+  - lake model
+  - aquatic ecosystem model
+  - water quality
+  - calibration
+references:
+  - type: report
+    title: "AQUATOX (Release 3.2) Modeling Environmental Fate and Ecological Effects in Aquatic Ecosystems. Volume 2: Technical Documentation"
+    authors:
+      - family-names: Park
+        given-names: Richard A.
+      - family-names: Clough
+        given-names: Jonathan S.
+    year: 2018
+    institution:
+      name: "US Environmental Protection Agency, Office of Water"
+  - type: report
+    title: "AQUATOX (Release 3.2) Modeling Environmental Fate and Ecological Effects in Aquatic Ecosystems. Volume 1: User's Manual"
+    authors:
+      - family-names: Clough
+        given-names: Jonathan S.
+    year: 2018
+    institution:
+      name: "US Environmental Protection Agency, Office of Water"
+  - type: thesis
+    title: "AI based software re-engineering case AQUATOX"
+    authors:
+      - family-names: Savolainen
+        given-names: Akseli
+    year: 2026
+    thesis-type: "MSc thesis"
+    institution:
+      name: "Tampere University"

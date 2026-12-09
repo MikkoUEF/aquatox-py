@@ -1,0 +1,52 @@
+# Example: NSGA-II template for a linked study after a Morris screening.
+# Fill [[parameter]] from the screening's most influential groups (placeholders below).
+lake = "mylake_linked"
+label = "nsga2-1"
+study = "my_linked_study.txt"
+mode = "corrected"
+observations = "my_hertta_observations.csv"
+step = "file"
+time_limit_hours = 12
+workers = 128                    # = population: one generation is one round of runs
+
+[model]
+layer1_solver = "exponential"
+spinup_years = 2
+
+[segments]
+sites = "segment_sites.csv"
+pooling = "normalised"
+objectives = "pooled"            # or "per_segment": one objective per segment and target
+
+[fit]
+start = "2020-10-15"
+end = "2021-10-14"
+[validation]
+start = "2021-10-15"
+end = "2022-10-15"
+
+[targets]
+names = ["TP", "TN", "O2", "Chl-a"]
+
+[constraints]
+created_p_max = 0.01
+
+# PLACEHOLDER: the parameters the screening ranks highest, with their bounds and notes.
+[[parameter]]
+name = "PLACEHOLDER_1"
+keys = ["group:phytoplankton.*:kp"]
+lower = 0.1
+upper = 2.0
+
+[[parameter]]
+name = "PLACEHOLDER_2"
+keys = ["remin:site:decay_max_refr"]
+lower = 0.2
+upper = 1.0
+
+[algorithm]
+name = "nsga2"
+pop_size = 128
+generations = 100
+evaluations = 12801              # 1 + pop_size x generations
+seed = 1

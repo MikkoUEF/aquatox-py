@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aquatox-py"
+version = "1.6.1.post1"
+description = "A Python re-implementation of the US EPA AQUATOX Release 3.2 aquatic ecosystem model"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "CPL-1.0"
+license-files = ["LICENSE", "NOTICE", "licenses/*"]
+authors = [{name = "Mikko Kolehmainen"}, {name = "Akseli Savolainen"}]
+keywords = ["AQUATOX", "lake model", "aquatic ecosystem", "water quality", "ecological modelling"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Hydrology",
+]
+# The model itself uses only the standard library (tomli stands in for tomllib on Python 3.10).
+dependencies = ["tomli>=1.1; python_version < '3.11'"]
+
+[project.optional-dependencies]
+# Morris screening, Latin hypercube, NSGA-II, differential evolution, the evaluation database,
+# and the linked-study water-balance tools (numpy).
+calibration = ["numpy>=1.22", "pandas>=1.5", "SALib>=1.4.7", "pymoo>=0.6.1", "cobyqa>=1.0"]
+# Excel output of run results (main.py --excel).
+excel = ["openpyxl>=3.0"]
+dev = ["aquatox-py[calibration,excel]", "pytest>=7", "pytest-xdist>=3", "build>=1"]
+
+[project.scripts]
+aquatox-py = "aquatox.cli:main"
+aquatox-py-calibrate = "aquatox.calibration.batch:console_main"
+
+[project.urls]
+Source = "https://github.com/MikkoUEF/aquatox-py"
+Documentation = "https://github.com/MikkoUEF/aquatox-py#readme"
+Issues = "https://github.com/MikkoUEF/aquatox-py/issues"
+Changelog = "https://github.com/MikkoUEF/aquatox-py/blob/main/CHANGELOG.md"
+"AQUATOX (US EPA)" = "https://www.epa.gov/hydrowq/aquatox"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["aquatox", "aquatox.*"]
+
+[tool.setuptools.package-data]
+aquatox = ["data/*.csv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

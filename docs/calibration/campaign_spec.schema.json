@@ -1,0 +1,556 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MikkoUEF/aquatox-python/docs/calibration/campaign_spec.schema.json",
+  "title": "AQUATOX calibration campaign (aquatox-calibrate, packet R2)",
+  "type": "object",
+  "required": [
+    "lake",
+    "study",
+    "observations",
+    "fit",
+    "validation",
+    "targets",
+    "parameter",
+    "algorithm"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "lake": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,39}$",
+      "description": "Lake family: the evaluation database evaldb/<lake>.sqlite."
+    },
+    "label": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$",
+      "description": "A short name, part of the campaign id."
+    },
+    "study": {
+      "type": "string",
+      "description": "Study file (.txt); copied into the campaign at submit."
+    },
+    "mode": {
+      "enum": [
+        "aquatox",
+        "corrected"
+      ],
+      "default": "aquatox"
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Numerical settings of the model (packet R4).",
+      "properties": {
+        "layer1_solver": {
+          "enum": [
+            "explicit",
+            "exponential"
+          ],
+          "default": "explicit",
+          "description": "How a dynamic (unsteady) diagenesis layer 1 is integrated: explicit (with the Runge-Kutta step, as Windows) or exponential (exact for the step's coefficients, mass-conserving, ~100x faster for lake A). No effect when the study's layer 1 is steady."
+        },
+        "ice_dates": {
+          "type": "string",
+          "description": "Ice dates CSV (ice_on;ice_off, dd.mm.yyyy per winter): every ice gate uses these dates instead of the 3 deg C rule. Corrected mode only; copied into the campaign at submit."
+        },
+        "ice_series": {
+          "type": "string",
+          "description": "Daily ice CSV (date;ice[;ice_thickness_m;snow_thickness_m;light_transmission]). Corrected mode only; not with ice_dates."
+        },
+        "ice_light_transmission": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Light fraction under ice (default 0.15 = Windows)."
+        },
+        "under_ice_algal_depth_m": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "Phytoplankton layer under ice, m (default 2 = Windows), or \"none\" for no confinement."
+        },
+        "ice_fraction_threshold": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "description": "An ice_series fraction is ice at or above this (default 0.5)."
+        },
+        "allow_unvalidated": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "A linked study only (packet TL1.1): features implemented from the AQUATOX source but not validated against a Windows run that the runs may use, by name (aquatox.linked.LinkedRun.IMPLEMENTED: \"stratified segment\", \"diffusion over feedback link\", \"migration of\"). Default none: such a study is refused. Stated in summary.md and result.json."
+        },
+        "vertical_dispersion": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "default": "aquatox",
+          "description": "Epilimnion-hypolimnion dispersion of a dynamically stratified single segment: \"aquatox\" (as Windows: the retention-time formula up to 180 d, else eq. 19), \"temperature\" (eq. 19 always) or a positive constant, m2/d, while stratified. Corrected mode only when not \"aquatox\"; single segments only (not a linked study). Choose a constant from measured deep oxygen, never from chlorophyll."
+        },
+        "spinup_years": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0,
+          "description": "Spin-up (aquatox.spinup): each run first runs its own window's forcing this many years and starts from the end state. Default 0 (none)."
+        }
+      }
+    },
+    "segments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sites"
+      ],
+      "description": "A linked study only: which observation sites belong to which segment, and how the segments' errors make the campaign's objectives.",
+      "properties": {
+        "sites": {
+          "type": [
+            "string",
+            "object"
+          ],
+          "description": "CSV with columns segment,site (one row per site; copied into the campaign at submit), or a table {segment = [site, ...]}."
+        },
+        "pooling": {
+          "enum": [
+            "normalised",
+            "plain"
+          ],
+          "default": "normalised",
+          "description": "normalised: per target the n-weighted mean of the segments' errors, TN and O2 RMSE over the segment's observed mean, TP and chl-a log RMSE as is; plain: the RMSE over all segments' pairs."
+        },
+        "objectives": {
+          "enum": [
+            "pooled",
+            "per_segment"
+          ],
+          "default": "pooled",
+          "description": "nsga2: one objective per target (pooled) or per segment and target."
+        }
+      }
+    },
+    "observations": {
+      "type": "string",
+      "description": "HERTTA-format CSV (as observations.csv), or 'embedded' for the series the study file carries."
+    },
+    "step": {
+      "enum": [
+        "file",
+        "fixed"
+      ],
+      "default": "file",
+      "description": "The study's own step setting (file) or its FixStepSize forced (fixed)."
+    },
+    "time_limit_hours": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "default": 24.0,
+      "description": "Wall-clock limit of one model run."
+    },
+    "fit": {
+      "type": "object",
+      "required": [
+        "start",
+        "end"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "end": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      },
+      "description": "Fit (in-sample) window, inside the study period."
+    },
+    "validation": {
+      "type": "object",
+      "required": [
+        "start",
+        "end"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "end": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      },
+      "description": "Validation window; must not overlap the fit window."
+    },
+    "targets": {
+      "type": "object",
+      "required": [
+        "names"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "names": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "TP",
+              "TN",
+              "Chl-a",
+              "O2"
+            ]
+          }
+        },
+        "layers": {
+          "enum": [
+            "surface",
+            "surface_and_hypolimnion"
+          ],
+          "default": "surface"
+        },
+        "season": {
+          "enum": [
+            "full",
+            "growing"
+          ],
+          "default": "full",
+          "description": "growing = May-October observations only."
+        }
+      }
+    },
+    "parameter": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "keys",
+          "lower",
+          "upper"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]{1,60}$"
+          },
+          "keys": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            },
+            "description": "Port vector keys (aquatox.evaluator); * and ? match."
+          },
+          "lower": {
+            "type": "number"
+          },
+          "upper": {
+            "type": "number"
+          },
+          "scale": {
+            "enum": [
+              "multiplier",
+              "absolute"
+            ]
+          },
+          "sampling": {
+            "enum": [
+              "log",
+              "linear"
+            ]
+          },
+          "prior": {
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "uniform",
+                  "normal",
+                  "lognormal"
+                ]
+              },
+              "mean": {
+                "type": "number"
+              },
+              "sd": {
+                "type": "number"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "note": {
+            "type": "string",
+            "description": "Why these bounds (for the assumptions log)."
+          }
+        }
+      }
+    },
+    "algorithm": {
+      "type": "object",
+      "required": [
+        "name",
+        "evaluations"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "enum": [
+            "morris",
+            "lhs",
+            "nsga2",
+            "de",
+            "lm"
+          ]
+        },
+        "evaluations": {
+          "type": "integer",
+          "minimum": 2,
+          "description": "Evaluation budget, the baseline run included."
+        },
+        "seed": {
+          "type": "integer",
+          "default": 1
+        },
+        "r": {
+          "type": "integer",
+          "minimum": 2,
+          "description": "morris: trajectories."
+        },
+        "levels": {
+          "type": "integer",
+          "minimum": 2,
+          "default": 4,
+          "description": "morris: grid levels."
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "lhs: sample size."
+        },
+        "pop_size": {
+          "type": "integer",
+          "minimum": 4,
+          "description": "nsga2/de: population."
+        },
+        "generations": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "nsga2/de."
+        },
+        "F": {
+          "type": "number",
+          "default": 0.5,
+          "description": "de: differential weight."
+        },
+        "CR": {
+          "type": "number",
+          "default": 0.7,
+          "description": "de: crossover rate."
+        },
+        "sample_from_prior": {
+          "type": "boolean",
+          "default": false,
+          "description": "lhs/nsga2/de: draw the design or initial population from each parameter's prior, truncated to the bounds (morris stays uniform)."
+        },
+        "start": {
+          "type": "string",
+          "default": "file",
+          "description": "lm: the start (and prior centre): \"file\" (the study's values), a vector file (JSON: {\"parameters\": {name: value}} or a written solution's .json) or a solution id \"<campaign id>:S<k>\"."
+        },
+        "mu": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0.1,
+          "description": "lm: Tikhonov weight of sqrt(mu)(theta - theta0)/s."
+        },
+        "fd_step": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "default": 0.1,
+          "description": "lm: finite-difference step, a fraction of the prior width (large on purpose: solver noise)."
+        },
+        "central": {
+          "type": "boolean",
+          "default": false,
+          "description": "lm: central differences (2n runs per Jacobian instead of n)."
+        },
+        "lambdas": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "description": "lm: the lambda ladder evaluated in one round (default 13 values 1e-3..1e3)."
+        },
+        "max_iterations": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 20
+        },
+        "ftol": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0.001,
+          "description": "lm: stop when ||r||^2 falls less than this (relative) twice."
+        },
+        "xtol": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0.0001,
+          "description": "lm: stop when the step is shorter than this (theta units)."
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "description": "lm: optional weight per target (default 1 each), e.g. for starts from different Pareto points."
+        }
+      }
+    },
+    "constraint": {
+      "type": "array",
+      "description": "Ecological constraints (packet R3.2), checked on every run.",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "kind"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]{1,60}$"
+          },
+          "kind": {
+            "enum": [
+              "share_max",
+              "share_min",
+              "biomass_min",
+              "biomass_max",
+              "o2_hypo_days_below",
+              "o2_hypo_min_max",
+              "chla_peak_month",
+              "created_p_max",
+              "viability_chla_min"
+            ]
+          },
+          "group": {
+            "type": "string",
+            "description": "Organism group pattern (phytoplankton, benthic_*, ...)."
+          },
+          "taxon": {
+            "type": "string",
+            "description": "Organism (state variable) name or group pattern."
+          },
+          "season": {
+            "enum": [
+              "all",
+              "growing",
+              "winter"
+            ],
+            "default": "all",
+            "description": "growing = May-October, winter = December-March."
+          },
+          "window": {
+            "enum": [
+              "both",
+              "fit",
+              "validation"
+            ],
+            "default": "both",
+            "description": "The days checked: fit, validation or both windows."
+          },
+          "value": {
+            "type": "number"
+          },
+          "threshold": {
+            "type": "number",
+            "description": "o2_hypo_days_below: mg/L."
+          },
+          "years": {
+            "enum": [
+              "all",
+              "observed"
+            ],
+            "default": "all",
+            "description": "o2_*: every year, or the years observations show depletion."
+          },
+          "months": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            }
+          },
+          "mode": {
+            "enum": [
+              "hard",
+              "soft"
+            ],
+            "default": "hard"
+          },
+          "objective": {
+            "type": "boolean",
+            "default": false,
+            "description": "soft, nsga2: the violation is an extra objective."
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "created_p_max": {
+          "type": [
+            "number",
+            "boolean"
+          ],
+          "default": 0.01,
+          "description": "Created P over the run <= this fraction of the external P load (false: off, stated in the summary)."
+        },
+        "viability_chla_min": {
+          "type": [
+            "number",
+            "boolean"
+          ],
+          "default": 1.0,
+          "description": "Fit-window surface chl-a model mean (ug/L) below which a run is a collapsed lake (infeasible)."
+        }
+      }
+    },
+    "workers": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32,
+      "default": 32
+    }
+  }
+}

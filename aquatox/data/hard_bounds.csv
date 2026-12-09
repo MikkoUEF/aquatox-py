@@ -1,0 +1,11 @@
+port_key,hard_min,hard_max,source
+animal:c_max,0.0,,"Park and Clough (2018), AQUATOX 3.2 Technical Documentation, eq. 92, p. 106: CMax is a maximum feeding rate (g/g.d), not negative"
+animal:endog_resp,0.0,,"Park and Clough (2018), Appendix B, p. 344: EndogResp is a basal respiration rate (1/d), not negative"
+animal:p2org,0.0,1.0,"Park and Clough (2018), Appendix B, p. 344: P2Org is a ratio of phosphate to organic matter as a fraction of dry weight"
+animal:q10,0.0,,"Park and Clough (2018), eq. 62, p. 86: Q10 is a slope per 10 deg C entering ln(Q10), so it must be positive"
+plant:emort,0.0,1.0,"Park and Clough (2018), eq. 69, p. 90: EMort is the approximate maximum fraction killed per day with total limitation"
+plant:kp,0.0,,"Park and Clough (2018), eq. 52-53, p. 80: KP is a half-saturation constant (gP/m3), not negative"
+plant:p_max,0.0,,"Park and Clough (2018), eq. 36, p. 72: PMax is a maximum photosynthetic rate (1/d), not negative"
+plant:q10,0.0,,"Park and Clough (2018), eq. 62, p. 86: Q10 is a slope per 10 deg C entering ln(Q10), so it must be positive"
+plant:resp20,0.0,,"Park and Clough (2018), eq. 64, p. 87: Resp20 is a respiration rate at 20 deg C (g/g.d), not negative"
+remin:k_denitri_wat,0.0,,"Park and Clough (2018), eq. 176, p. 170: KDenitri is a maximum denitrification rate (1/d), not negative"
