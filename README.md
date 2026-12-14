@@ -1,6 +1,7 @@
 # aquatox-py
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25189434.svg)](https://doi.org/10.5281/zenodo.25189434)
+[![License: CPL-1.0](https://img.shields.io/badge/License-CPL--1.0-blue.svg)](https://github.com/MikkoUEF/aquatox-py/blob/main/LICENSE)
 
 A Python re-implementation of the US EPA **AQUATOX Release 3.2** aquatic ecosystem model, for running
 lake studies unattended and repeatedly: load scenarios, sensitivity screening and calibration.
