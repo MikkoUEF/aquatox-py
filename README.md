@@ -1,5 +1,7 @@
 # aquatox-py
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25189434.svg)](https://doi.org/10.5281/zenodo.25189434)
+
 A Python re-implementation of the US EPA **AQUATOX Release 3.2** aquatic ecosystem model, for running
 lake studies unattended and repeatedly: load scenarios, sensitivity screening and calibration.
 
@@ -35,7 +37,7 @@ pip install ".[calibration]"                    # + screening, NSGA-II, DE, LHS,
 pip install ".[excel]"                          # + Excel output of the food-web matrices
 ```
 
-From PyPI, once the package is published there: `pip install aquatox-py`, with the same extras (for
+From PyPI: `pip install aquatox-py`, with the same extras (for
 example `pip install "aquatox-py[calibration]"`).
 
 ## Five-minute quick start: Lake George, New York
@@ -186,8 +188,11 @@ shipped; [CONTRIBUTING.md](CONTRIBUTING.md) explains them.
 
 [CITATION.cff](CITATION.cff) gives the citation; GitHub shows it as "Cite this repository":
 
-- Kolehmainen, M. and Savolainen, A. *aquatox-py: a Python re-implementation of US EPA AQUATOX Release
-  3.2.* Software, version 1.6.1.post1.
+- Kolehmainen, M. and Savolainen, A. (2026). *aquatox-py: a Python re-implementation of US EPA AQUATOX
+  Release 3.2.* Zenodo. https://doi.org/10.5281/zenodo.25189434
+
+This DOI covers all versions; each release also has its own DOI on the Zenodo record (1.6.1.post1:
+10.5281/zenodo.25189435). Cite the version you used.
 
 Please also cite AQUATOX:
 

@@ -10,8 +10,16 @@ authors:
   - family-names: Savolainen
     given-names: Akseli
     affiliation: "Tampere University"
-version: "1.6.1.post1"
+version: "1.6.1.post2"
 date-released: "2026-12-14"
+doi: 10.5281/zenodo.25189434
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25189434
+    description: "All versions (concept DOI)"
+  - type: doi
+    value: 10.5281/zenodo.25189435
+    description: "Version 1.6.1.post1"
 license: CPL-1.0
 repository-code: "https://github.com/MikkoUEF/aquatox-py"
 abstract: >-

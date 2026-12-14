@@ -1,8 +1,13 @@
 # Changelog
 
+## 1.6.1.post2 (2026-12-14)
+
+Documentation only: DOI added to the citation file, README and package metadata. Code and model results are
+identical to 1.6.1.post1.
+
 ## 1.6.1.post1 (2026-12-14)
 
-First public release candidate, built from release 1.6.1 of the development code with one fix outside the
+First public release, built from release 1.6.1 of the development code with one fix outside the
 model: `aquatox-py-calibrate` (and `aquatox.calibration.batch`) failed on import on Windows, which has no
 SIGUSR1 signal. Model results are the same as in release 1.6.1. Changes since the package's 1.5.0:
 

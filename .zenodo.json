@@ -1,6 +1,6 @@
 {
   "title": "aquatox-py: a Python re-implementation of US EPA AQUATOX Release 3.2",
-  "version": "1.6.1.post1",
+  "version": "1.6.1.post2",
   "upload_type": "software",
   "publication_date": "2026-12-14",
   "description": "<p>aquatox-py runs Windows AQUATOX 3.2 study files in Python, unattended and repeatedly, for load scenarios, sensitivity screening and calibration. In its default (Aquatox) mode it reproduces Windows AQUATOX 3.2; Corrected mode conserves nitrogen and phosphorus. It is a re-implementation, in large part a translation, of the AQUATOX 3.2 Delphi source (Common Public License 1.0), and is not developed or endorsed by the US EPA or the AQUATOX authors.</p>",
